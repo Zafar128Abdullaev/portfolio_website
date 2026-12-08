@@ -1,0 +1,173 @@
+/* Nothing-inspired industrial typography and monochrome surfaces. */
+:root {
+  --cream: #171717;
+  --muted: #595959;
+  --accent: #c92323;
+  --button-ink: #fff;
+  --line: #d2d2ce;
+  --surface: #f5f5f1;
+  --bar: #eaeae6;
+  --display: Pixelify, "Courier New", monospace;
+  --top: 68px;
+  --dock: 64px;
+  --wallpaper: radial-gradient(circle, #50504c 1px, transparent 1.4px);
+  font-family: Arial, Helvetica, sans-serif;
+}
+:root[data-accent="sage"] { --accent: #38664c; }
+:root[data-accent="blue"] { --accent: #315f9f; }
+body { background: #111; }
+.topbar, .taskbar {
+  background: #f5f5f1;
+  color: #171717;
+  padding-inline: 24px;
+}
+.topbar { border-bottom: 1px solid #b7b7b0; }
+.brand { font-family: var(--display); font-size: 1.3rem; font-weight: 500; letter-spacing: .01em; }
+.brand-mark {
+  background: #171717;
+  color: #fff;
+  border-radius: 50%;
+  font: 500 19px var(--display);
+}
+.top-context { font: 11px "Courier New", monospace; letter-spacing: .08em; }
+button, .button {
+  background: #efefeb;
+  color: #171717;
+  border-color: #cacac5;
+  border-radius: 22px;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+button:hover, .button:hover, button[aria-pressed="true"] {
+  background: #deded7;
+  border-color: #777;
+}
+button:active, .button:active { background: #d3d3cd; }
+.primary { background: #171717; color: #fff; border-color: #171717; }
+.primary:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.search-launch { border-color: #bcbcb6; font: 12px "Courier New", monospace; }
+.search-launch kbd, kbd { background: #e7e7e0; color: #333; border-color: #c1c1b9; }
+.desktop {
+  background: var(--wallpaper) center / 22px 22px #161616;
+}
+:root[data-wallpaper="night"] {
+  --wallpaper: repeating-linear-gradient(0deg, transparent 0 47px,#464641 48px,transparent 49px), repeating-linear-gradient(90deg,transparent 0 47px,#464641 48px,transparent 49px);
+}
+:root[data-wallpaper="dunes"] {
+  --wallpaper: repeating-radial-gradient(ellipse at 80% 70%,transparent 0 29px,#494942 30px,transparent 31px);
+}
+:root[data-wallpaper="ridge"] {
+  --wallpaper: radial-gradient(circle, #50504c 1px, transparent 1.4px);
+}
+:root[data-wallpaper="night"] .desktop { background-size: auto; }
+:root[data-wallpaper="dunes"] .desktop { background-size: cover; }
+.desktop::before {
+  content: "ZAFAR.";
+  position: absolute;
+  right: 5%;
+  bottom: 9%;
+  color: #343431;
+  font: 500 clamp(70px, 15vw, 230px)/1 var(--display);
+  letter-spacing: -.06em;
+  pointer-events: none;
+}
+.desktop-label, .desktop-location {
+  color: #ccc;
+  font: 11px "Courier New", monospace;
+  letter-spacing: .08em;
+  text-shadow: none;
+}
+.folders { gap: 18px 8px; }
+.folders button {
+  color: #ededeb;
+  background: transparent;
+  border-radius: 8px;
+  text-shadow: none;
+  font: 12px/1.3 "Courier New", monospace;
+}
+.folders button:hover, .folders button[aria-pressed="true"] {
+  background: #30302e;
+  border-color: #aaa;
+}
+.folder-icon { background: #989893; }
+.folder-icon::after {
+  border-top: 2px solid #fff;
+  border-bottom: 3px solid #93938e;
+  background: linear-gradient(#e7e7e0,#aaa9a2);
+}
+.app-icon { color: #fff; border-color: #777; background: #292927; border-radius: 50%; }
+.window {
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 24px 75px #0006;
+}
+.window.active { border-color: #555; }
+.titlebar, .overlay-bar { background: #eaeae5; border-color: #d0d0c9; min-height: 46px; }
+.title-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: none; }
+.window-title, .overlay-bar h2 {
+  font: 12px "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.titlebar button, .overlay-bar button { border-radius: 50%; background: transparent; border-color: transparent; }
+.titlebar button[data-window-action="close"]:hover { background: var(--accent); color: white; }
+.window-content { background: var(--surface); }
+h1 { font-family: var(--display); font-weight: 500; letter-spacing: -.035em; text-transform: uppercase; }
+h2 { font-weight: 500; letter-spacing: -.035em; font-size: 1.65rem; }
+.intro h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 4.6rem); letter-spacing: -.045em; line-height: .98; }
+.intro h1 span { color: #171717; }
+.intro-lead { font-weight: 400; letter-spacing: -.02em; font-size: 1.3rem; }
+.intro-meta { font: 11px "Courier New", monospace; color: #555; }
+.terminal-icon { background: #171717; color: white; border: none; border-radius: 50%; }
+.intro p:not(.intro-lead) { color: #555; }
+.tag { font: 11px "Courier New", monospace; letter-spacing: .1em; text-transform: uppercase; }
+article, .sports-grid section {
+  background: #e9e9e3;
+  border: 1px solid #d8d8cf;
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.featured { border-inline-start: 1px solid #d8d8cf; border-top: 3px solid var(--accent); }
+figure button[data-photo] { border-radius: 10px; border-color: #ccc; }
+.project-nav button { font: 11px "Courier New", monospace; }
+#start-menu { border-color: #c4c4bb; background: #f5f5ef; padding: 12px; border-radius: 12px; }
+#start-menu button { background: transparent; border-color: transparent; }
+#start-menu button:hover { background: #deded5; }
+#start-button { color: #171717; }
+#tasks button.active { background: #171717; color: #fff; box-shadow: none; border-color: #171717; }
+.clock, .clock span { color: #333; font: 12px "Courier New", monospace; }
+dialog { border: 1px solid #aaa; border-radius: 12px; background: var(--surface); }
+dialog::backdrop { background: #000b; }
+#query { background: white; color: #171717; border-color: #aaa; border-radius: 6px; padding: 14px; }
+#full-photo { background: #e5e5de; }
+.music-display { background: #171717; color: #fff; border: none; border-radius: 10px; }
+.music-display small { color: #bbb; }
+[data-equalizer] { color: #ff6b5e; }
+.appearance label { background: #e5e5df; color: #171717; border-radius: 6px; }
+fieldset { border-color: #cecec6; border-radius: 8px; }
+.cv-preview { background: #e1e1dc; }
+@media (max-width: 700px) {
+  .topbar, .taskbar { padding-inline: 8px; }
+  .brand { font-size: 1rem; }
+  .folders { gap: 8px; }
+  .folders button { font-size: 11px; }
+  .desktop::before { font-size: 22vw; bottom: 7%; }
+  .intro h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .button { transition: none; }
+}
+
+/* Dot-matrix headline treatment, with a readable solid-text fallback. */
+@supports (background-clip: text) {
+  .intro h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    background: radial-gradient(circle, #171717 1.15px, transparent 1.35px) 0 0 / 3px 3px;
+    background-clip: text;
+    color: transparent;
+  }
+  .intro h1 span { color: transparent; }
+}
